@@ -140,12 +140,51 @@ This server leverages the Model Context Protocol (MCP), a versatile framework th
 
 ### Configuration Parameters
 
-- **SERVER_NAME**: Your MSSQL Database server name (e.g., `my-server.database.windows.net`)
+- **SERVER_NAME**: Your MSSQL Database server name (e.g., `my-server.database.windows.net` or `myserver.example.com,1433`)
 - **DATABASE_NAME**: Your database name
 - **READONLY**: Set to `"true"` to restrict to read-only operations, `"false"` for full access
 - **Path**: Update the path in `args` to point to your actual project location.
 - **CONNECTION_TIMEOUT**: (Optional) Connection timeout in seconds. Defaults to `30` if not set.
 - **TRUST_SERVER_CERTIFICATE**: (Optional) Set to `"true"` to trust self-signed server certificates (useful for development or when connecting to servers with self-signed certs). Defaults to `"false"`.
+- **ENCRYPT**: (Optional) Set to `"false"` to disable encryption. Defaults to `"true"` for security.
+
+### Authentication Methods
+
+This server supports two authentication methods:
+
+#### 1. Azure Active Directory Authentication (Default)
+Used automatically when `USERNAME` and `PASSWORD` are NOT provided. Suitable for Azure SQL Database.
+
+```json
+{
+  "env": {
+    "SERVER_NAME": "my-server.database.windows.net",
+    "DATABASE_NAME": "my-database",
+    "READONLY": "true"
+  }
+}
+```
+
+#### 2. SQL Server Authentication
+Used when both `USERNAME` and `PASSWORD` are provided. Suitable for on-premises SQL Server, AWS RDS SQL Server, or any SQL Server instance with SQL authentication enabled.
+
+```json
+{
+  "env": {
+    "SERVER_NAME": "my-server.example.com,1433",
+    "DATABASE_NAME": "my-database",
+    "USERNAME": "my-username",
+    "PASSWORD": "my-password",
+    "READONLY": "true",
+    "ENCRYPT": "true",
+    "TRUST_SERVER_CERTIFICATE": "true"
+  }
+}
+```
+
+**Additional Parameters for SQL Server Authentication:**
+- **USERNAME**: SQL Server username
+- **PASSWORD**: SQL Server password
 
 ## Sample Configurations
 
